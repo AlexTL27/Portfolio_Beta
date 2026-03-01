@@ -1,0 +1,273 @@
+:root{
+    font-size: 12px;
+    --color-cards: #f0e4e4;
+    --color-invertido: #000;
+    --color-hover: #ccc6c6;
+}
+
+body{
+    margin: 0;
+    background-color: #222;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+
+    /* Estilos por defecto (Modo Claro) */
+
+    background-color: white;
+    color: black;
+    
+
+    
+}
+
+/* Modo Oscuro Automático */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212; /* Un negro suave */
+        color: #ffffff;
+        --color-cards: #2c2b2b;
+        --color-invertido: #fff;
+    --color-hover: #5f5c5c;
+
+    }
+}
+
+
+.container{
+    width: 100%;
+    height: 100vh;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    
+    margin:auto
+}
+
+.text-container{
+    display: flex;
+    flex-direction: row;
+    height: 80vh;
+    justify-content: space-evenly;
+    align-items: center;
+    
+    margin: auto;
+
+    filter: drop-shadow(0px 0px 6px 
+    var(--color-invertido));
+}
+
+
+.text{
+    position: relative;
+    display: inline-block;
+    
+    animation: grow 2s steps(38) forwards;
+    overflow: hidden;
+    white-space: nowrap;
+    
+    font-size: clamp(1.6rem, 5vw, 3.5rem);
+    letter-spacing: clamp(1px, 0.5vw, 4px);
+    color: var(--color-invertido);
+}
+
+.text::before{
+    content: '|';
+    position: absolute;
+    right: -10px;
+    top: 0;
+    height: 100%;
+    animation: titilar .45s infinite;
+}
+
+@keyframes grow{
+    from{
+        width: 0%;
+
+    }
+    to{
+        width: 100%;
+    }
+}
+
+
+@keyframes titilar{
+    from{
+        opacity: 0%;
+    }
+    to{
+        opacity: 100%;
+    }
+}
+
+
+.text-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: auto;
+    margin: 30px;
+}
+
+.text-main-content{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-cards);
+    min-width: 300px;
+    max-width: 600px;  /* evita que sea demasiado grande */
+    min-height: 300px;
+    padding: 20px;
+    
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin: 40px;
+}
+
+.nombre{
+    text-align: center;
+    font-size: 3rem;
+}
+.descripcion{
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 100;
+
+}
+
+.stack{
+    width: 350px;
+    margin: 30px;
+    padding: 5px;
+    font-size: 30px;
+
+    border: 4px solid; /* necesario */
+    border-image: linear-gradient(
+        to right,
+        violet, indigo, blue, green, yellow, orange, red
+    ) 1;
+}
+
+.stack-text{
+    text-align: center;
+}
+
+.imagenes{
+    border-color: #000;
+    padding: 17px;
+    border-bottom: solid;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    justify-items: center;
+    align-items: center;
+}
+.imagenes i{
+    font-size: 80px;
+    transition: transform 0.3s ease;
+}
+
+.imagenes i:hover{
+    transform: scale(1.2);
+}
+.imagenes :first-child{
+    font-size: 120px;
+        grid-column: span 2; 
+        grid-row: span 2;
+}
+
+
+
+.proyectos{
+    margin-top: 40px;
+    width: 100%;
+    max-width: 600px;
+
+    
+    padding: 20px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.proyectos h2{
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.proyectos ul{
+    list-style: none;   /* quita los puntos */
+    padding: 0;
+    margin: 0;
+}
+
+.proyectos li{
+    background-color: var(--color-cards);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.proyectos li:hover{
+    transform: translateY(-3px);
+    background-color: var(--color-hover);
+}
+
+
+
+/* Contacto section */
+.contacto{
+    margin: 40px 0;
+    text-align: center;
+}
+
+.btn{
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: white;
+    background-color: #24292e; /* color oficial github */
+    border-radius: 8px;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.btn-github:hover{
+    background-color: #333;
+    transform: translateY(-3px);
+}
+
+
+
+
+
+/* Footer Section */
+footer{
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+
+    background-color: #1a1a1a;
+    color: #ccc;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+    transition: color 0.3s ease;
+
+}
+
+footer:hover{
+    color: white;
+}
+
+
+
+
